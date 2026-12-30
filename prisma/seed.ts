@@ -1,9 +1,11 @@
 
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
 import { PrismaClient } from "../src/generated/prisma/client";
 
-process.loadEnvFile(".env");
+if (existsSync(".env")) {
+    process.loadEnvFile(".env");
+}
 
 const url = process.env.DATABASE_URL;
 
